@@ -1,0 +1,2018 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "校园网自动重连本机 API",
+    "version": "3.9.1"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:48763"
+    }
+  ],
+  "components": {},
+  "paths": {
+    "/api/v1/status": {
+      "get": {
+        "summary": "版本、监控、当前 WiFi、运营商、网速、剩余配额和操作协调状态",
+        "tags": [
+          "状态"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        }
+      }
+    },
+    "/api/v1/statistics": {
+      "get": {
+        "summary": "断连、重连、恢复及近一天/一周/一月统计",
+        "tags": [
+          "状态"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        }
+      }
+    },
+    "/api/v1/settings": {
+      "get": {
+        "summary": "读取设置；只返回密码是否已配置，不返回密码",
+        "tags": [
+          "设置"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        }
+      }
+    },
+    "/api/v1/network/wifi": {
+      "get": {
+        "summary": "已保存 WiFi、可用网络、信号与当前连接",
+        "tags": [
+          "网络"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        }
+      }
+    },
+    "/api/v1/network/proxy": {
+      "get": {
+        "summary": "Clash 控制能力、模式、TUN 与学校分流状态",
+        "tags": [
+          "Clash"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        }
+      }
+    },
+    "/api/v1/network/service": {
+      "get": {
+        "summary": "最近一次学校运营商核实结果",
+        "tags": [
+          "网络"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        }
+      }
+    },
+    "/api/v1/logs": {
+      "get": {
+        "summary": "按 start/end、offline_only、kind、offset、limit 查询实时日志",
+        "tags": [
+          "历史"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        }
+      }
+    },
+    "/api/v1/outages": {
+      "get": {
+        "summary": "查询完整断连区间，不补造监控关闭期间的断网",
+        "tags": [
+          "历史"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        }
+      }
+    },
+    "/api/v1/timeline": {
+      "get": {
+        "summary": "查询事件时间轴；可用 attempts=true 显示每次尝试",
+        "tags": [
+          "历史"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        }
+      }
+    },
+    "/api/v1/attempts": {
+      "get": {
+        "summary": "查询已预留的认证尝试及结果",
+        "tags": [
+          "历史"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        }
+      }
+    },
+    "/api/v1/artifacts": {
+      "get": {
+        "summary": "列出实际存在的截图、错误日志、步骤日志和录屏",
+        "tags": [
+          "资料"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        }
+      }
+    },
+    "/api/v1/artifacts/{artifact_id}": {
+      "get": {
+        "summary": "按资料 ID 下载；支持 Range 读取录屏，不接受任意文件路径",
+        "tags": [
+          "资料"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "parameters": [
+          {
+            "name": "artifact_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/jobs": {
+      "get": {
+        "summary": "最近 API 任务，支持 offset/limit",
+        "tags": [
+          "任务"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        }
+      }
+    },
+    "/api/v1/jobs/{job_id}": {
+      "get": {
+        "summary": "查询异步任务的 pending/running/succeeded/failed/cancelled/interrupted 状态",
+        "tags": [
+          "任务"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/browser/state": {
+      "get": {
+        "summary": "缓存的浏览器状态；需要刷新时调用 browser/inspect",
+        "tags": [
+          "浏览器"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        }
+      }
+    },
+    "/api/v1/browser/scripts": {
+      "get": {
+        "summary": "获取可直接执行的浏览器脚本及步骤格式",
+        "tags": [
+          "浏览器"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        }
+      }
+    },
+    "/api/v1/browser/scripts/source": {
+      "get": {
+        "summary": "读取 portal、api_browser 或 api_client 的实现源码；query 参数 module 指定模块",
+        "tags": [
+          "浏览器"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        }
+      }
+    },
+    "/api/v1/openapi.json": {
+      "get": {
+        "summary": "OpenAPI 3.1 文档，离线可读",
+        "tags": [
+          "文档"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        }
+      }
+    },
+    "/api/v1/capabilities": {
+      "get": {
+        "summary": "全部接口、脚本动作与保护限制",
+        "tags": [
+          "文档"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        }
+      }
+    },
+    "/api/v1/monitor/start": {
+      "post": {
+        "summary": "开始原有自动监控",
+        "tags": [
+          "监控"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          }
+        ]
+      }
+    },
+    "/api/v1/monitor/stop": {
+      "post": {
+        "summary": "停止监控，并取消本轮操作期间后续认证",
+        "tags": [
+          "监控"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          }
+        ]
+      }
+    },
+    "/api/v1/window/show": {
+      "post": {
+        "summary": "显示主界面",
+        "tags": [
+          "界面"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          }
+        ]
+      }
+    },
+    "/api/v1/window/hide": {
+      "post": {
+        "summary": "收至托盘或最小化",
+        "tags": [
+          "界面"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          }
+        ]
+      }
+    },
+    "/api/v1/control/takeover": {
+      "post": {
+        "summary": "兼容旧客户端的可选接口；调用其他操作时会自动协调，不需要先调用它",
+        "tags": [
+          "协调"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "ttl_seconds": 180
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          }
+        ]
+      }
+    },
+    "/api/v1/control/heartbeat": {
+      "post": {
+        "summary": "延长当前操作空闲期限；软件监测一直运行",
+        "tags": [
+          "协调"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          },
+          {
+            "name": "X-Control-Session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "兼容旧客户端；默认省略，服务端自动协调"
+          }
+        ]
+      }
+    },
+    "/api/v1/control/release": {
+      "post": {
+        "summary": "停止本轮接口操作，关闭专用浏览器并恢复临时 TUN；所有接口继续可用",
+        "tags": [
+          "协调"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          },
+          {
+            "name": "X-Control-Session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "兼容旧客户端；默认省略，服务端自动协调"
+          }
+        ]
+      }
+    },
+    "/api/v1/network/probe": {
+      "post": {
+        "summary": "执行原有真实外网检测，不提交账号",
+        "tags": [
+          "网络"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          }
+        ]
+      }
+    },
+    "/api/v1/network/wifi/refresh": {
+      "post": {
+        "summary": "请求刷新 Windows 无线扫描缓存",
+        "tags": [
+          "网络"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          }
+        ]
+      }
+    },
+    "/api/v1/network/dns/flush": {
+      "post": {
+        "summary": "清理本机 DNS 缓存，不修改 DNS 服务器配置",
+        "tags": [
+          "网络"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          },
+          {
+            "name": "X-Control-Session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "兼容旧客户端；默认省略，服务端自动协调"
+          }
+        ]
+      }
+    },
+    "/api/v1/network/wifi/connect": {
+      "post": {
+        "summary": "连接指定已保存的 Windows 配置，核实 SSID，不消耗认证次数",
+        "tags": [
+          "网络"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "ssid": "Xiaomi_422_5G"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          },
+          {
+            "name": "X-Control-Session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "兼容旧客户端；默认省略，服务端自动协调"
+          }
+        ]
+      }
+    },
+    "/api/v1/network/service/check": {
+      "post": {
+        "summary": "只读查询学校运营商及账户匹配情况，不登录",
+        "tags": [
+          "网络"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          }
+        ]
+      }
+    },
+    "/api/v1/proxy/tun": {
+      "post": {
+        "summary": "设置 TUN；默认本轮结束恢复原状态，temporary=false 明确保留运行时状态",
+        "tags": [
+          "Clash"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "enabled": false,
+                "temporary": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          },
+          {
+            "name": "X-Control-Session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "兼容旧客户端；默认省略，服务端自动协调"
+          }
+        ]
+      }
+    },
+    "/api/v1/proxy/tun/toggle": {
+      "post": {
+        "summary": "读取实际状态后切换 TUN；同一 Idempotency-Key 不会反复切换",
+        "tags": [
+          "Clash"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "temporary": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          },
+          {
+            "name": "X-Control-Session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "兼容旧客户端；默认省略，服务端自动协调"
+          }
+        ]
+      }
+    },
+    "/api/v1/settings/update": {
+      "post": {
+        "summary": "更新运营商、WiFi 顺序、自动切换或账号配置；次数限制不可修改",
+        "tags": [
+          "设置"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "service": "中国电信",
+                "prefer_wifi": true
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          },
+          {
+            "name": "X-Control-Session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "兼容旧客户端；默认省略，服务端自动协调"
+          }
+        ]
+      }
+    },
+    "/api/v1/screenshots": {
+      "post": {
+        "summary": "保存本机截图；source 为 browser、application 或 desktop，均原样保存在本机",
+        "tags": [
+          "资料"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "source": "browser"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          },
+          {
+            "name": "X-Control-Session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "兼容旧客户端；默认省略，服务端自动协调"
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/reconnect": {
+      "post": {
+        "summary": "执行一轮原有认证流程；配额预留、离线 OCR、运营商纠正及录屏均生效",
+        "tags": [
+          "认证"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          },
+          {
+            "name": "X-Control-Session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "兼容旧客户端；默认省略，服务端自动协调"
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/attempts/begin": {
+      "post": {
+        "summary": "预留一次分步认证额度，启动录屏，准备本轮浏览器保护",
+        "tags": [
+          "认证"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          },
+          {
+            "name": "X-Control-Session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "兼容旧客户端；默认省略，服务端自动协调"
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/attempts/finish": {
+      "post": {
+        "summary": "根据真实外网及学校服务核实结果结束本轮，不接受客户端伪造成功",
+        "tags": [
+          "认证"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          },
+          {
+            "name": "X-Control-Session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "兼容旧客户端；默认省略，服务端自动协调"
+          }
+        ]
+      }
+    },
+    "/api/v1/auth/attempts/cancel": {
+      "post": {
+        "summary": "停止本轮，保留次数、日志和录屏",
+        "tags": [
+          "认证"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          },
+          {
+            "name": "X-Control-Session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "兼容旧客户端；默认省略，服务端自动协调"
+          }
+        ]
+      }
+    },
+    "/api/v1/browser/open": {
+      "post": {
+        "summary": "打开独立 Edge；未开始认证时仅允许读取，不提交登录",
+        "tags": [
+          "浏览器"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "url": "https://auth1.ysu.edu.cn/eportal/redirect.jsp"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          },
+          {
+            "name": "X-Control-Session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "兼容旧客户端；默认省略，服务端自动协调"
+          }
+        ]
+      }
+    },
+    "/api/v1/browser/navigate": {
+      "post": {
+        "summary": "导航到 HTTP/HTTPS 地址；不开放 file/javascript URL",
+        "tags": [
+          "浏览器"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "url": "https://auth1.ysu.edu.cn/portal/"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          },
+          {
+            "name": "X-Control-Session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "兼容旧客户端；默认省略，服务端自动协调"
+          }
+        ]
+      }
+    },
+    "/api/v1/browser/inspect": {
+      "post": {
+        "summary": "读取可见文字、表单、按钮、链接；密码值与会话参数不返回",
+        "tags": [
+          "浏览器"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          },
+          {
+            "name": "X-Control-Session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "兼容旧客户端；默认省略，服务端自动协调"
+          }
+        ]
+      }
+    },
+    "/api/v1/browser/action": {
+      "post": {
+        "summary": "执行一个结构化动作；操作页面需要先预留认证额度",
+        "tags": [
+          "浏览器"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "action": "click",
+                "selector": {
+                  "text": "更多",
+                  "exact": true
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          },
+          {
+            "name": "X-Control-Session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "兼容旧客户端；默认省略，服务端自动协调"
+          }
+        ]
+      }
+    },
+    "/api/v1/browser/scripts/run": {
+      "post": {
+        "summary": "执行内置脚本或最多 40 步的自定义动作；单任务最多 60 秒",
+        "tags": [
+          "浏览器"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {
+                "script": "inspect"
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          },
+          {
+            "name": "X-Control-Session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "兼容旧客户端；默认省略，服务端自动协调"
+          }
+        ]
+      }
+    },
+    "/api/v1/browser/login": {
+      "post": {
+        "summary": "调用原有本地验证码与一次密码提交流程，本轮最多执行一次",
+        "tags": [
+          "浏览器"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          },
+          {
+            "name": "X-Control-Session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "兼容旧客户端；默认省略，服务端自动协调"
+          }
+        ]
+      }
+    },
+    "/api/v1/browser/captcha/recognize": {
+      "post": {
+        "summary": "对当前验证码图片做本机离线识别；不上传图片，不确定时不猜测",
+        "tags": [
+          "浏览器"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          },
+          {
+            "name": "X-Control-Session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "兼容旧客户端；默认省略，服务端自动协调"
+          }
+        ]
+      }
+    },
+    "/api/v1/browser/select-service": {
+      "post": {
+        "summary": "更多→选择服务→目标运营商→勾选记住本设备上网选择→确定，本轮一次",
+        "tags": [
+          "浏览器"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          },
+          {
+            "name": "X-Control-Session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "兼容旧客户端；默认省略，服务端自动协调"
+          }
+        ]
+      }
+    },
+    "/api/v1/browser/screenshot": {
+      "post": {
+        "summary": "保存当前认证页面截图",
+        "tags": [
+          "浏览器"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          },
+          {
+            "name": "X-Control-Session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "兼容旧客户端；默认省略，服务端自动协调"
+          }
+        ]
+      }
+    },
+    "/api/v1/browser/show": {
+      "post": {
+        "summary": "显示独立认证浏览器",
+        "tags": [
+          "浏览器"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          },
+          {
+            "name": "X-Control-Session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "兼容旧客户端；默认省略，服务端自动协调"
+          }
+        ]
+      }
+    },
+    "/api/v1/browser/minimize": {
+      "post": {
+        "summary": "最小化独立认证浏览器",
+        "tags": [
+          "浏览器"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          },
+          {
+            "name": "X-Control-Session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "兼容旧客户端；默认省略，服务端自动协调"
+          }
+        ]
+      }
+    },
+    "/api/v1/browser/close": {
+      "post": {
+        "summary": "关闭专用浏览器；未完成的尝试按取消保存",
+        "tags": [
+          "浏览器"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          },
+          {
+            "name": "X-Control-Session",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "兼容旧客户端；默认省略，服务端自动协调"
+          }
+        ]
+      }
+    },
+    "/api/v1/jobs/{job_id}/cancel": {
+      "post": {
+        "summary": "请求取消指定排队任务或正在执行的认证动作",
+        "tags": [
+          "任务"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "查询结果"
+          },
+          "202": {
+            "description": "异步任务已接收"
+          },
+          "409": {
+            "description": "重复请求参数不一致或当前状态不允许"
+          }
+        },
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              },
+              "example": {}
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "每个新动作使用唯一值；网络重试复用同一值"
+          }
+        ]
+      }
+    }
+  }
+}

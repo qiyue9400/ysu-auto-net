@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+buildenv/
+build/
+dist/
+*.egg-info/
+
+# Runtime data, credentials, logs, and media
+data/
+logs/
+backups/
+*.db
+*.db-shm
+*.db-wal
+*.dat
+*.log
+*.log.*
+*.avi
+*.lock
+config.json
+安装记录.json
+history-bootstrap.db
+
+# Binaries and installers
+*.exe
+*.lnk
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+Desktop.ini
